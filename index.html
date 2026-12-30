@@ -141,10 +141,6 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
   display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 10px; align-items: center;
   padding: 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
 }
-.ex-icon {
-  grid-row: 1 / 3; width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; font-size: 26px;
-  background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.18);
-}
 .ex-info { grid-column: 2; grid-row: 1; min-width: 0; }
 .ex-name { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ex-tag { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(52, 211, 153, 0.12); color: #6ee7b7; white-space: nowrap; }
@@ -384,11 +380,295 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
   100% { transform: translateY(560px) rotate(540deg); opacity: 0; }
 }
 
+/* ================= POSE GUIDE (움직이는 SVG 실루엣 · 외부 파일 0) ================= */
+.pose-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pose-svg .pose-ground { fill: none; stroke: rgba(148, 163, 184, 0.42); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.5 7; }
+.pose-svg .pose-limb, .pose-svg .pose-torso, .pose-svg .pose-thigh, .pose-svg .pose-shin, .pose-svg .pose-leg, .pose-svg .pose-neck, .pose-svg .pose-foot-line, .pose-svg .pose-hand { fill: none; stroke: #34d399; stroke-linecap: round; stroke-linejoin: round; }
+.pose-svg .pose-limb { stroke-width: 10.5; }
+.pose-svg .pose-torso { stroke-width: 16.5; }
+.pose-svg .pose-thigh { stroke-width: 13.5; }
+.pose-svg .pose-shin { stroke-width: 10.5; }
+.pose-svg .pose-leg { stroke-width: 12; }
+.pose-svg .pose-neck { stroke-width: 8; }
+.pose-svg .pose-foot-line { stroke-width: 9; }
+.pose-svg .pose-hand { stroke-width: 9.5; }
+.pose-svg .pose-head { fill: #34d399; stroke: none; }
+.pose-svg .pose-joint { fill: #06291f; stroke: none; }
+.pose-svg .pose-far { stroke: #1a7a73; }
+.pose-svg .pose-arm-lit { stroke: #7ff0c8; }
+.pose-svg .pose-guide { fill: none; stroke: #fbbf24; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 7; }
+.pose-svg .pose-arrow { fill: none; stroke: #fbbf24; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pose-svg .pose-ring { fill: none; stroke: #fbbf24; stroke-width: 2.2; }
+.pose-svg .pose-core { fill: #fbbf24; stroke: none; }
+.pose-anim { transform-box: view-box; transform-origin: 0 0; }
+.sq-torso, .sq-arm, .sq-arm-far, .sq-thigh, .sq-thigh-far, .sq-shin, .sq-shin-far, .sq-foot, .sq-foot-far { animation: sqTorso 3.6s linear infinite; }
+.sq-torso { animation-name: sqTorso; }
+.sq-arm { animation-name: sqArm; }
+.sq-arm-far { animation-name: sqArmFar; }
+.sq-thigh { animation-name: sqThigh; }
+.sq-thigh-far { animation-name: sqThighFar; }
+.sq-shin { animation-name: sqShin; }
+.sq-shin-far { animation-name: sqShinFar; }
+.sq-foot { animation-name: sqFoot; }
+.sq-foot-far { animation-name: sqFootFar; }
+.pu-body, .pu-forearm, .pu-forearm-far, .pu-upper, .pu-upper-far { animation: puBody 3.2s linear infinite; }
+.pu-body { animation-name: puBody; }
+.pu-forearm { animation-name: puForearm; }
+.pu-forearm-far { animation-name: puForearmFar; }
+.pu-upper { animation-name: puUpper; }
+.pu-upper-far { animation-name: puUpperFar; }
+.sq-arrow { animation: sqArrow 3.6s ease-in-out infinite; }
+.pu-arrow { animation: puArrow 3.2s ease-in-out infinite; }
+.pu-guide { animation: puGuide 3.2s ease-in-out infinite; }
+.pl-guide { animation: plGuide 3.2s ease-in-out infinite; }
+.pl-drop { animation: plGuide 3.2s ease-in-out infinite; animation-delay: -0.4s; }
+.pl-breath { animation: plBreath 3.2s ease-in-out infinite; }
+.pl-core { animation: plCore 3.2s ease-in-out infinite; }
+.pl-torso { animation: plTorso 3.2s ease-in-out infinite; }
+.pl-ring-1 { animation: plRing 3.2s ease-out infinite; }
+.pl-ring-2 { animation: plRing 3.2s ease-out infinite; animation-delay: -1.6s; }
+@keyframes sqArrow { 0%, 10% { opacity: 0.3; } 45%, 58% { opacity: 1; } 93%, 100% { opacity: 0.3; } }
+@keyframes puArrow { 0%, 8% { opacity: 0.95; transform: translateY(0px); } 44%, 52% { opacity: 0.2; transform: translateY(5px); } 62%, 92% { opacity: 0.95; transform: translateY(0px); } 100% { opacity: 0.95; transform: translateY(0px); } }
+@keyframes puGuide { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@keyframes plGuide { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.95; } }
+@keyframes plBreath { 0%, 100% { opacity: 0.35; transform: translate(0px, 1.8px); } 50% { opacity: 0.9; transform: translate(0px, -2.6px); } }
+@keyframes plCore { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes plTorso { 0%, 100% { stroke-width: 16.5px; } 50% { stroke-width: 18.4px; } }
+@keyframes plRing {
+  0% { transform: translate(108px, 124px) scale(0.55) translate(-108px, -124px); opacity: 0.85; }
+  70% { opacity: 0.12; }
+  100% { transform: translate(108px, 124px) scale(3.2) translate(-108px, -124px); opacity: 0; }
+}
+/* ---- 홈 카드 미리보기 ---- */
+.ex-pose {
+  grid-row: 1 / 3; position: relative; width: 96px; height: 84px; display: block; flex: none; padding: 0;
+  border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(45, 212, 191, 0.17), rgba(10, 20, 40, 0.5) 74%);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.ex-pose:active { transform: scale(0.97); border-color: rgba(94, 234, 212, 0.5); }
+.ex-guide-link {
+  display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 0;
+  font-size: 12px; font-weight: 800; color: #5eead4; letter-spacing: -0.01em; text-decoration: underline;
+  text-underline-offset: 2px; text-decoration-color: rgba(94, 234, 212, 0.45); white-space: nowrap;
+}
+.ex-guide-link:active { color: #a7f3d0; }
+/* ---- 운동 화면 카운트다운·자세 가이드 카드 ---- */
+.pose-card {
+  position: absolute; z-index: 9; right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 232px);
+  width: 134px; padding: 8px 8px 9px; border-radius: 18px; pointer-events: auto;
+  background: rgba(8, 15, 30, 0.74); border: 1px solid rgba(94, 234, 212, 0.26);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; flex-direction: column; gap: 6px; animation: poseIn 0.22s ease-out;
+}
+@keyframes poseIn { from { transform: translateY(-6px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.pose-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 2px; }
+.pose-card-title { font-size: 11.5px; font-weight: 800; color: #a7f3d0; letter-spacing: -0.01em; white-space: nowrap; }
+.pose-card-x {
+  width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; background: rgba(148, 163, 184, 0.18); color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pose-card-stage {
+  width: 100%; aspect-ratio: 104 / 140; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(45, 212, 191, 0.16), rgba(6, 12, 26, 0.4) 74%);
+  display: flex; align-items: center; justify-content: center;
+}
+.pose-card-stage.is-pushup { aspect-ratio: 186 / 74; }
+.pose-card-stage.is-plank { aspect-ratio: 164 / 76; }
+.pose-card-tip { font-size: 11px; line-height: 1.35; font-weight: 700; color: #e2e8f0; text-align: center; word-break: keep-all; }
+.pose-toggle {
+  position: absolute; z-index: 9; right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 232px);
+  display: flex; align-items: center; gap: 5px; padding: 6px 11px 6px 6px; border-radius: 999px; pointer-events: auto;
+  background: rgba(8, 15, 30, 0.68); border: 1px solid rgba(94, 234, 212, 0.28); color: #d1fae5;
+  font-size: 11.5px; font-weight: 800; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+.pose-toggle:active { background: rgba(15, 23, 42, 0.86); }
+.pose-toggle-ico { width: 28px; height: 24px; flex: none; display: block; }
+/* ---- 자세 크게 보기 모달 ---- */
+.pose-modal-card { width: min(400px, 100%); padding: 18px 18px 16px; text-align: center; }
+.pose-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pose-modal-head h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.pose-modal-x {
+  width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; font-weight: 800;
+}
+.pose-modal-stage {
+  border-radius: 18px; overflow: hidden; aspect-ratio: 104 / 136;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(45, 212, 191, 0.17), rgba(10, 20, 40, 0.6) 74%);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.pose-modal-stage.is-pushup { aspect-ratio: 186 / 74; }
+.pose-modal-stage.is-plank { aspect-ratio: 164 / 76; }
+.pose-modal-tip { margin: 12px 0 0; font-size: 15px; font-weight: 800; color: #a7f3d0; }
+.pose-modal-list { margin: 10px 0 0; padding: 0 0 0 18px; text-align: left; color: #cbd5e1; font-size: 13.5px; line-height: 1.65; }
+.pose-modal-list li::marker { color: var(--accent-2); }
+
+
+/* ---- 스쿼트 실루엣 (3.6s 루프) ---- */
+@keyframes sqTorso {
+  0%, 10% { transform: none; }
+  21.6667% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px); }
+  33.3333% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px); }
+  58% { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px); }
+  69.6667% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px); }
+  81.3333% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px); }
+  100% { transform: none; }
+}
+@keyframes sqArm {
+  0%, 10% { transform: translate(96px, 43px) rotate(-8deg) translate(-96px, -43px); }
+  21.6667% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px) translate(96px, 43px) rotate(-34.44deg) translate(-96px, -43px); }
+  33.3333% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px) translate(96px, 43px) rotate(-83.56deg) translate(-96px, -43px); }
+  58% { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px) translate(96px, 43px) rotate(-110deg) translate(-96px, -43px); }
+  69.6667% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px) translate(96px, 43px) rotate(-83.56deg) translate(-96px, -43px); }
+  81.3333% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px) translate(96px, 43px) rotate(-34.44deg) translate(-96px, -43px); }
+  100% { transform: translate(96px, 43px) rotate(-8deg) translate(-96px, -43px); }
+}
+@keyframes sqArmFar {
+  0%, 10% { transform: translate(3px, -1px) translate(96px, 43px) rotate(-8deg) translate(-96px, -43px); }
+  21.6667% { transform: translate(3px, -1px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px) translate(96px, 43px) rotate(-34.44deg) translate(-96px, -43px); }
+  33.3333% { transform: translate(3px, -1px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px) translate(96px, 43px) rotate(-83.56deg) translate(-96px, -43px); }
+  58% { transform: translate(3px, -1px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px) translate(96px, 43px) rotate(-110deg) translate(-96px, -43px); }
+  69.6667% { transform: translate(3px, -1px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(22.22deg) translate(-96px, -76px) translate(96px, 43px) rotate(-83.56deg) translate(-96px, -43px); }
+  81.3333% { transform: translate(3px, -1px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(7.78deg) translate(-96px, -76px) translate(96px, 43px) rotate(-34.44deg) translate(-96px, -43px); }
+  100% { transform: translate(3px, -1px) translate(96px, 43px) rotate(-8deg) translate(-96px, -43px); }
+}
+@keyframes sqThigh {
+  0%, 10% { transform: none; }
+  21.6667% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px); }
+  33.3333% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px); }
+  58% { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px); }
+  69.6667% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px); }
+  81.3333% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px); }
+  100% { transform: none; }
+}
+@keyframes sqThighFar {
+  0%, 10% { transform: translate(4px, 0px); }
+  21.6667% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px); }
+  33.3333% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px); }
+  58% { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px); }
+  69.6667% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px); }
+  81.3333% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px); }
+  100% { transform: translate(4px, 0px); }
+}
+@keyframes sqShin {
+  0%, 10% { transform: none; }
+  21.6667% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px); }
+  33.3333% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px); }
+  58% { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px); }
+  69.6667% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px); }
+  81.3333% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px); }
+  100% { transform: none; }
+}
+@keyframes sqShinFar {
+  0%, 10% { transform: translate(4px, 0px); }
+  21.6667% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px); }
+  33.3333% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px); }
+  58% { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px); }
+  69.6667% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px); }
+  81.3333% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px); }
+  100% { transform: translate(4px, 0px); }
+}
+@keyframes sqFoot {
+  0%, 10% { transform: none; }
+  21.6667% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px) translate(96px, 142px) rotate(-26.26deg) translate(-96px, -142px); }
+  33.3333% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px) translate(96px, 142px) rotate(-38.85deg) translate(-96px, -142px); }
+  58% { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px) translate(96px, 142px) rotate(-40deg) translate(-96px, -142px); }
+  69.6667% { transform: translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px) translate(96px, 142px) rotate(-38.85deg) translate(-96px, -142px); }
+  81.3333% { transform: translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px) translate(96px, 142px) rotate(-26.26deg) translate(-96px, -142px); }
+  100% { transform: none; }
+}
+@keyframes sqFootFar {
+  0%, 10% { transform: translate(4px, 0px); }
+  21.6667% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px) translate(96px, 142px) rotate(-26.26deg) translate(-96px, -142px); }
+  33.3333% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px) translate(96px, 142px) rotate(-38.85deg) translate(-96px, -142px); }
+  58% { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px) translate(96px, 142px) rotate(-40deg) translate(-96px, -142px); }
+  69.6667% { transform: translate(4px, 0px) translate(-7.9px, 23.84px) translate(96px, 76px) rotate(-60.07deg) translate(-96px, -76px) translate(96px, 109px) rotate(98.92deg) translate(-96px, -109px) translate(96px, 142px) rotate(-38.85deg) translate(-96px, -142px); }
+  81.3333% { transform: translate(4px, 0px) translate(-2.76px, 8.34px) translate(96px, 76px) rotate(-31.75deg) translate(-96px, -76px) translate(96px, 109px) rotate(58.01deg) translate(-96px, -109px) translate(96px, 142px) rotate(-26.26deg) translate(-96px, -142px); }
+  100% { transform: translate(4px, 0px); }
+}
+/* ---- 팔굽혀펴기 실루엣 (3.2s 루프) ---- */
+@keyframes puBody {
+  0%, 8% { transform: none; }
+  20% { transform: translate(40px, 141px) rotate(2.98deg) translate(-40px, -141px); }
+  32% { transform: translate(40px, 141px) rotate(8.52deg) translate(-40px, -141px); }
+  52% { transform: translate(40px, 141px) rotate(11.5deg) translate(-40px, -141px); }
+  65.3333% { transform: translate(40px, 141px) rotate(8.52deg) translate(-40px, -141px); }
+  78.6667% { transform: translate(40px, 141px) rotate(2.98deg) translate(-40px, -141px); }
+  100% { transform: none; }
+}
+@keyframes puForearm {
+  0%, 8% { transform: none; }
+  20% { transform: translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px); }
+  32% { transform: translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px); }
+  52% { transform: translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px); }
+  65.3333% { transform: translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px); }
+  78.6667% { transform: translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px); }
+  100% { transform: none; }
+}
+@keyframes puForearmFar {
+  0%, 8% { transform: translate(-5px, 0.5px); }
+  20% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px); }
+  32% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px); }
+  52% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px); }
+  65.3333% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px); }
+  78.6667% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px); }
+  100% { transform: translate(-5px, 0.5px); }
+}
+@keyframes puUpper {
+  0%, 8% { transform: none; }
+  20% { transform: translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px) translate(154px, 129px) rotate(68.74deg) translate(-154px, -129px); }
+  32% { transform: translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px) translate(154px, 129px) rotate(119.74deg) translate(-154px, -129px); }
+  52% { transform: translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px) translate(154px, 129px) rotate(141.37deg) translate(-154px, -129px); }
+  65.3333% { transform: translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px) translate(154px, 129px) rotate(119.74deg) translate(-154px, -129px); }
+  78.6667% { transform: translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px) translate(154px, 129px) rotate(68.74deg) translate(-154px, -129px); }
+  100% { transform: none; }
+}
+@keyframes puUpperFar {
+  0%, 8% { transform: translate(-5px, 0.5px); }
+  20% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px) translate(154px, 129px) rotate(68.74deg) translate(-154px, -129px); }
+  32% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px) translate(154px, 129px) rotate(119.74deg) translate(-154px, -129px); }
+  52% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px) translate(154px, 129px) rotate(141.37deg) translate(-154px, -129px); }
+  65.3333% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-49.62deg) translate(-154px, -146px) translate(154px, 129px) rotate(119.74deg) translate(-154px, -129px); }
+  78.6667% { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-31.6deg) translate(-154px, -146px) translate(154px, 129px) rotate(68.74deg) translate(-154px, -129px); }
+  100% { transform: translate(-5px, 0.5px); }
+}
+
 @media (min-width: 760px) {
   .home-wrap { padding-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+  /* 자세 가이드: 움직임 대신 핵심 자세 한 컷으로 고정 */
+  .pose-anim { animation: none !important; }
+  .sq-arrow, .pu-arrow, .pu-guide, .pl-guide, .pl-drop, .pl-breath, .pl-core, .pl-torso, .pl-ring-1, .pl-ring-2 { animation: none !important; }
+  .sq-torso { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px); }
+  .sq-arm { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px) translate(96px, 43px) rotate(-110deg) translate(-96px, -43px); }
+  .sq-arm-far { transform: translate(3px, -1px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(30deg) translate(-96px, -76px) translate(96px, 43px) rotate(-110deg) translate(-96px, -43px); }
+  .sq-thigh { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px); }
+  .sq-thigh-far { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px); }
+  .sq-shin { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px); }
+  .sq-shin-far { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px); }
+  .sq-foot { transform: translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px) translate(96px, 142px) rotate(-40deg) translate(-96px, -142px); }
+  .sq-foot-far { transform: translate(4px, 0px) translate(-10.66px, 32.18px) translate(96px, 76px) rotate(-75deg) translate(-96px, -76px) translate(96px, 109px) rotate(115deg) translate(-96px, -109px) translate(96px, 142px) rotate(-40deg) translate(-96px, -142px); }
+  .sq-arrow { opacity: 1; }
+  .pu-body { transform: translate(40px, 141px) rotate(11.5deg) translate(-40px, -141px); }
+  .pu-forearm { transform: translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px); }
+  .pu-forearm-far { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px); }
+  .pu-upper { transform: translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px) translate(154px, 129px) rotate(141.37deg) translate(-154px, -129px); }
+  .pu-upper-far { transform: translate(-5px, 0.5px) translate(154px, 146px) rotate(-52.59deg) translate(-154px, -146px) translate(154px, 129px) rotate(141.37deg) translate(-154px, -129px); }
+  .pu-arrow { opacity: 0; }
+  .pu-guide { opacity: 0.95; }
+  .pl-ring-1, .pl-ring-2 { opacity: 0; }
+  .pl-guide { opacity: 0.95; }
+  .pl-drop { opacity: 0.9; }
+  .pl-breath { opacity: 0.9; }
+  .pl-core { opacity: 1; }
+  .pl-torso { stroke-width: 16.5px; }
 }
 </style>
 </head>
@@ -495,6 +775,19 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
         </div>
       </div>
 
+      <div id="poseCard" class="pose-card" hidden>
+        <div class="pose-card-top">
+          <span id="poseCardTitle" class="pose-card-title">스쿼트 자세</span>
+          <button id="btnPoseClose" class="pose-card-x" type="button" aria-label="자세 가이드 접기">✕</button>
+        </div>
+        <div id="poseCardStage" class="pose-card-stage"></div>
+        <div id="poseCardTip" class="pose-card-tip"></div>
+      </div>
+      <button id="btnPoseToggle" class="pose-toggle" type="button" hidden aria-label="자세 가이드 크게 보기" aria-expanded="false">
+        <span id="poseToggleIco" class="pose-toggle-ico" aria-hidden="true"></span>
+        <span>자세 가이드</span>
+      </button>
+
       <div id="countdown" class="countdown" hidden><span id="countNum">3</span></div>
 
       <div id="loading" class="loading" hidden>
@@ -575,6 +868,22 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
       <div class="panel-actions row">
         <button id="modalCancel" class="btn ghost" type="button">취소</button>
         <button id="modalOk" class="btn danger" type="button">지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 자세 크게 보기 ===================== -->
+  <div id="poseModal" class="panel" hidden>
+    <div class="panel-card pose-modal-card">
+      <div class="pose-modal-head">
+        <h3 id="poseModalTitle">스쿼트 자세</h3>
+        <button id="poseModalClose" class="pose-modal-x" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="poseModalStage" class="pose-modal-stage"></div>
+      <p id="poseModalTip" class="pose-modal-tip"></p>
+      <ul id="poseModalList" class="pose-modal-list"></ul>
+      <div class="panel-actions">
+        <button id="poseModalOk" class="btn primary" type="button">확인</button>
       </div>
     </div>
   </div>
@@ -1209,7 +1518,11 @@ const el = {
   toast: $('toast'),
   completeTitle: $('completeTitle'), completeSummary: $('completeSummary'), completeStreak: $('completeStreak'),
   weekStripComplete: $('weekStripComplete'), btnNext: $('btnNext'), btnHome: $('btnHome'), confetti: $('confetti'),
-  modal: $('modal'), modalTitle: $('modalTitle'), modalBody: $('modalBody'), modalCancel: $('modalCancel'), modalOk: $('modalOk')
+  modal: $('modal'), modalTitle: $('modalTitle'), modalBody: $('modalBody'), modalCancel: $('modalCancel'), modalOk: $('modalOk'),
+  poseCard: $('poseCard'), poseCardTitle: $('poseCardTitle'), poseCardStage: $('poseCardStage'), poseCardTip: $('poseCardTip'), btnPoseClose: $('btnPoseClose'),
+  btnPoseToggle: $('btnPoseToggle'), poseToggleIco: $('poseToggleIco'),
+  poseModal: $('poseModal'), poseModalTitle: $('poseModalTitle'), poseModalStage: $('poseModalStage'), poseModalTip: $('poseModalTip'),
+  poseModalList: $('poseModalList'), poseModalClose: $('poseModalClose'), poseModalOk: $('poseModalOk')
 };
 
 /* ---------- 아이콘 ---------- */
@@ -1248,6 +1561,141 @@ let doneHandled = false;
 let lastComplete = { mode: 'mission', results: [] };
 let modalOnOk = null;
 let toastTimer = null;
+let poseOpen = false;
+
+/* ---------- 움직이는 자세 가이드 (인라인 SVG 실루엣 · 외부 파일 0) ---------- */
+const POSE_GUIDE = {
+  squat: {
+    title: '스쿼트 자세',
+    tip: '엉덩이를 뒤로 빼고 무릎을 굽혀 내려가요',
+    cardTip: '엉덩이를 뒤로 빼고 내려갔다 올라와요',
+    points: [
+      '무릎은 발끝 방향으로, 발뒤꿈치는 바닥에 붙여요.',
+      '내려갈 때 허벅지가 바닥과 수평에 가까워질 때까지.',
+      '올라올 때 허리를 펴고 천천히 일어나요.'
+    ]
+  },
+  pushup: {
+    title: '팔굽혀펴기 자세',
+    tip: '머리~엉덩이~발목을 일직선으로!',
+    cardTip: '일직선 유지! 가슴을 바닥 가까이',
+    points: [
+      '손은 어깨보다 살짝 넓게, 팔꿈치는 뒤로 굽혀요.',
+      '가슴이 바닥에 가까워질 때까지 내려가요.',
+      '밀어 올라오며 다시 머리~발목을 일직선으로.'
+    ]
+  },
+  plank: {
+    title: '플랭크 자세',
+    tip: '허리 꺾이지 않게 일직선!',
+    cardTip: '팔꿈치 어깨 아래 · 허리 꺾이지 않게 일직선!',
+    points: [
+      '팔꿈치는 어깨 바로 아래에, 전완은 바닥에 붙여요.',
+      '머리~엉덩이~발목이 한 직선, 배에 힘을 꽉 주세요.',
+      '무릎을 대면 각도가 달라 세지 않아요. 발끝까지 일직선!'
+    ]
+  }
+};
+
+function poseSVG(type) {
+  if (type === 'pushup') {
+    return `<svg class="pose-svg" viewBox="14 82 186 76" aria-hidden="true" focusable="false">` +
+      `<line class="pose-ground" x1="18" y1="150" x2="182" y2="150"></line>` +
+      `<g class="pose-anim pu-forearm-far pose-limb pose-far"><line x1="154" y1="146" x2="154" y2="129"></line></g>` +
+      `<g class="pose-anim pu-upper-far pose-limb pose-far"><line x1="154" y1="129" x2="154" y2="112"></line></g>` +
+      `<line class="pose-hand pose-far" x1="141" y1="147.5" x2="156" y2="147.5"></line>` +
+      `<g class="pose-anim pu-body">` +
+        `<line class="pose-guide pu-guide" x1="24.9" y1="130.4" x2="180.5" y2="90.7"></line>` +
+        `<line class="pose-foot-line" x1="40" y1="141" x2="31" y2="146.5"></line>` +
+        `<line class="pose-leg" x1="40" y1="141" x2="103.8" y2="124.7"></line>` +
+        `<line class="pose-torso" x1="103.8" y1="124.7" x2="154" y2="112"></line>` +
+        `<line class="pose-neck" x1="154" y1="112" x2="161.5" y2="110.1"></line>` +
+        `<circle class="pose-head" cx="172.4" cy="107.3" r="11.5"></circle>` +
+        `<circle class="pose-joint" cx="154" cy="112" r="3.2"></circle>` +
+      `</g>` +
+      `<g class="pose-anim pu-forearm pose-limb pose-arm-lit"><line x1="154" y1="146" x2="154" y2="129"></line><circle class="pose-joint" cx="154" cy="129" r="3.2"></circle></g>` +
+      `<g class="pose-anim pu-upper pose-limb pose-arm-lit"><line x1="154" y1="129" x2="154" y2="112"></line></g>` +
+      `<line class="pose-hand" x1="146" y1="146.5" x2="161" y2="146.5"></line>` +
+      `<path class="pose-arrow pu-arrow" d="M116 139 L123 146 L130 139"></path>` +
+    `</svg>`;
+  }
+  if (type === 'plank') {
+    return `<svg class="pose-svg" viewBox="16 82 164 76" aria-hidden="true" focusable="false">` +
+      `<line class="pose-ground" x1="18" y1="150" x2="182" y2="150"></line>` +
+      `<line class="pose-guide pl-guide" x1="22.8" y1="129.6" x2="167.4" y2="91.3"></line>` +
+      `<line class="pose-hand pose-far" x1="134" y1="145" x2="163" y2="145"></line>` +
+      `<line class="pose-limb pose-far" x1="134" y1="145" x2="134" y2="113"></line>` +
+      `<line class="pose-foot-line" x1="38" y1="140" x2="28" y2="146.5"></line>` +
+      `<line class="pose-leg" x1="38" y1="140" x2="97.2" y2="124.3"></line>` +
+      `<line class="pose-torso pl-torso" x1="97.2" y1="124.3" x2="140" y2="113"></line>` +
+      `<line class="pose-neck" x1="140" y1="113" x2="147.7" y2="111"></line>` +
+      `<circle class="pose-head" cx="158.4" cy="108.1" r="11.5"></circle>` +
+      `<circle class="pose-joint" cx="140" cy="113" r="3.2"></circle>` +
+      `<line class="pose-hand" x1="140" y1="145" x2="169" y2="145"></line>` +
+      `<line class="pose-limb" x1="140" y1="145" x2="140" y2="113"></line>` +
+      `<circle class="pose-joint" cx="140" cy="145" r="3.2"></circle>` +
+      `<line class="pose-guide pl-drop" x1="140" y1="100" x2="140" y2="148"></line>` +
+      `<circle class="pose-anim pose-ring pl-ring-1" cx="108" cy="124" r="5"></circle>` +
+      `<circle class="pose-anim pose-ring pl-ring-2" cx="108" cy="124" r="5"></circle>` +
+      `<circle class="pose-core pl-core" cx="108" cy="124" r="3"></circle>` +
+      `<path class="pose-arrow pl-breath" d="M112 107 L118 101 L124 107"></path>` +
+    `</svg>`;
+  }
+  return `<svg class="pose-svg" viewBox="44 2 104 154" aria-hidden="true" focusable="false">` +
+    `<line class="pose-ground" x1="52" y1="150" x2="140" y2="150"></line>` +
+    `<path class="pose-arrow sq-arrow" d="M72 74 Q64 88 62 102"></path>` +
+    `<path class="pose-arrow sq-arrow" d="M56 95 L62 103 L68 96"></path>` +
+    `<g class="pose-anim sq-thigh-far pose-thigh pose-far"><line x1="96" y1="76" x2="96" y2="109"></line></g>` +
+    `<g class="pose-anim sq-shin-far pose-shin pose-far"><line x1="96" y1="109" x2="96" y2="142"></line></g>` +
+    `<g class="pose-anim sq-foot-far pose-far"><line class="pose-foot-line" x1="85" y1="145" x2="111" y2="145"></line></g>` +
+    `<g class="pose-anim sq-arm-far pose-limb pose-far"><line x1="96" y1="43" x2="96" y2="70"></line><circle class="pose-joint" cx="96" cy="70" r="4"></circle></g>` +
+    `<g class="pose-anim sq-torso">` +
+      `<line class="pose-torso" x1="96" y1="76" x2="96" y2="41"></line>` +
+      `<line class="pose-neck" x1="96" y1="41" x2="96" y2="31"></line>` +
+      `<circle class="pose-head" cx="97" cy="21" r="11.5"></circle>` +
+    `</g>` +
+    `<g class="pose-anim sq-thigh pose-thigh"><line x1="96" y1="76" x2="96" y2="109"></line>` +
+      `<circle class="pose-joint" cx="96" cy="76" r="3.2"></circle><circle class="pose-joint" cx="96" cy="109" r="3.2"></circle></g>` +
+    `<g class="pose-anim sq-shin pose-shin"><line x1="96" y1="109" x2="96" y2="142"></line></g>` +
+    `<g class="pose-anim sq-foot"><line class="pose-foot-line" x1="85" y1="145" x2="111" y2="145"></line><circle class="pose-joint" cx="96" cy="142" r="3.2"></circle></g>` +
+    `<g class="pose-anim sq-arm pose-limb"><line x1="96" y1="43" x2="96" y2="70"></line><circle class="pose-joint" cx="96" cy="70" r="4"></circle></g>` +
+  `</svg>`;
+}
+
+function openPoseModal(type) {
+  const g = POSE_GUIDE[type] || POSE_GUIDE.squat;
+  el.poseModalTitle.textContent = g.title;
+  el.poseModalStage.className = `pose-modal-stage is-${type}`;
+  el.poseModalStage.innerHTML = poseSVG(type);
+  el.poseModalTip.textContent = g.tip;
+  el.poseModalList.innerHTML = g.points.map(p => `<li>${p}</li>`).join('');
+  el.poseModal.hidden = false;
+}
+function closePoseModal() {
+  el.poseModal.hidden = true;
+}
+
+/* ---------- 운동 화면 자세 가이드 카드 상태 ---------- */
+function preparePoseGuide(type) {
+  const g = POSE_GUIDE[type] || POSE_GUIDE.squat;
+  el.poseCardTitle.textContent = g.title;
+  el.poseCardTip.textContent = g.cardTip;
+  el.poseCardStage.className = `pose-card-stage is-${type}`;
+  el.poseCardStage.innerHTML = poseSVG(type);
+  el.poseToggleIco.innerHTML = poseSVG(type);
+  el.btnPoseToggle.setAttribute('aria-label', `${g.title} 크게 보기`);
+  poseOpen = false;
+  syncPoseUI();
+}
+function syncPoseUI() {
+  const live = !!session && (phase === 'countdown' || phase === 'active');
+  const inCountdown = live && phase === 'countdown';
+  const showCard = live && (inCountdown || poseOpen);
+  const showToggle = live && phase === 'active' && !poseOpen;
+  el.poseCard.hidden = !showCard;
+  el.btnPoseToggle.hidden = !showToggle;
+  el.btnPoseToggle.setAttribute('aria-expanded', poseOpen ? 'true' : 'false');
+}
 
 /* ---------- 효과음 (Web Audio API · 외부 파일 없음) ---------- */
 const Sound = {
@@ -1357,10 +1805,13 @@ function renderHome() {
     const d = HW.EXERCISES[type];
     const g = state.goals[type];
     return `<div class="ex-card" data-type="${type}">` +
-      `<div class="ex-icon" aria-hidden="true">${d.emoji}</div>` +
+      `<button class="ex-pose" type="button" data-act="guide" data-type="${type}" aria-label="${d.name} 움직이는 자세 크게 보기">` +
+        poseSVG(type) +
+      `</button>` +
       `<div class="ex-info">` +
         `<div class="ex-name">${d.name}<span class="ex-tag">층간소음 없음</span></div>` +
         `<div class="ex-desc">${d.summary}</div>` +
+        `<button class="ex-guide-link" type="button" data-act="guide" data-type="${type}" aria-label="${d.name} 자세 설명 보기">▸ 움직이는 자세 보기</button>` +
       `</div>` +
       `<button class="start-btn" type="button" data-act="start" data-type="${type}" aria-label="${d.name} 시작">시작</button>` +
       `<div class="ex-goal">` +
@@ -1549,6 +2000,8 @@ function endSession() {
   el.media.classList.remove('mirror');
   hideToast();
   clearOverlay();
+  poseOpen = false;
+  syncPoseUI();
 }
 
 function startSession(mode, items, demoMode) {
@@ -1596,6 +2049,7 @@ function setupExercise() {
   el.demoEmoji.textContent = def.emoji;
   setCounter(0, item, false);
   setCoach('준비하고 있어요…', 'info');
+  preparePoseGuide(item.type);
 
   if (def.kind === 'time') {
     demoState = { angle: 115, hold: false };
@@ -1682,6 +2136,8 @@ function beginCountdown() {
   renderedBar = '0%';
   setCounter(0, session.items[session.index], false);
   setCoach(def.cueReady, 'info');
+  poseOpen = true;
+  syncPoseUI();
 
   const steps = ['3', '2', '1'];
   let i = 0;
@@ -1711,6 +2167,8 @@ function beginCountdown() {
         phase = 'active';
         lastTs = 0;
         lastVideoTime = -1;
+        poseOpen = false;
+        syncPoseUI();
       }, 700);
     }
   };
@@ -1723,6 +2181,8 @@ function openPause(reason) {
   phaseBeforePause = phase;
   phase = 'paused';
   runToken++;
+  poseOpen = false;
+  syncPoseUI();
   el.pausePanel.hidden = false;
   el.countdown.hidden = true;
   el.loading.hidden = true;
@@ -1743,6 +2203,8 @@ async function resumeFromPause() {
       phase = 'active';
       lastTs = 0;
       lastVideoTime = -1;
+      poseOpen = false;
+      syncPoseUI();
       return;
     }
     startCameraFlow();
@@ -1750,7 +2212,7 @@ async function resumeFromPause() {
   }
   if (prev === 'countdown') { beginCountdown(); return; }
   if (prev === 'loading') { startCameraFlow(); return; }
-  if (prev === 'done') { phase = 'done'; proceedAfterDone(); return; }
+  if (prev === 'done') { phase = 'done'; syncPoseUI(); proceedAfterDone(); return; }
   beginCountdown();
 }
 
@@ -1818,6 +2280,8 @@ function onExerciseDone() {
   const item = session.items[session.index];
   const def = HW.EXERCISES[item.type];
   phase = 'done';
+  poseOpen = false;
+  syncPoseUI();
   Sound.cheer();
   if (navigator.vibrate) { try { navigator.vibrate([40, 60, 40]); } catch (e) {} }
   session.results.push({ type: item.type, goal: item.goal, value: item.goal });
@@ -2118,8 +2582,16 @@ el.exerciseList.addEventListener('click', (e) => {
     renderHome();
   } else if (act === 'start') {
     startSession('single', [{ type, goal: state.goals[type] }], false);
+  } else if (act === 'guide') {
+    openPoseModal(type);
   }
 });
+
+el.btnPoseToggle.addEventListener('click', () => { poseOpen = true; syncPoseUI(); });
+el.btnPoseClose.addEventListener('click', () => { poseOpen = false; syncPoseUI(); });
+el.poseModalClose.addEventListener('click', closePoseModal);
+el.poseModalOk.addEventListener('click', closePoseModal);
+el.poseModal.addEventListener('click', (e) => { if (e.target === el.poseModal) closePoseModal(); });
 
 el.btnPause.addEventListener('click', () => openPause('user'));
 el.btnResume.addEventListener('click', resumeFromPause);
@@ -2159,7 +2631,9 @@ el.modalOk.addEventListener('click', () => {
 el.modal.addEventListener('click', (e) => { if (e.target === el.modal) closeModal(); });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !el.modal.hidden) closeModal();
+  if (e.key !== 'Escape') return;
+  if (!el.modal.hidden) closeModal();
+  if (!el.poseModal.hidden) closePoseModal();
 });
 
 /* ---------- 시작 ---------- */
