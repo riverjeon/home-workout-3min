@@ -682,14 +682,14 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
 .diff-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .diff-head h2 { margin: 0; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .diff-head span { font-size: 11.5px; color: var(--muted); text-align: right; line-height: 1.35; }
-.ex-setup { color: #7dd3fc; font-size: 12px; font-weight: 700; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-setup { color: #7dd3fc; font-size: 11.5px; font-weight: 700; margin-top: 3px; line-height: 1.3; white-space: normal; word-break: keep-all; }
 .ex-config { grid-column: 2 / 4; grid-row: 2; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .cfg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .ex-pose { align-self: start; }
 .pass-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.2); }
 .pass-info { font-size: 13px; font-weight: 700; color: #fde68a; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .pass-info b { font-size: 15px; font-weight: 900; }
-.pass-total { color: var(--muted); font-weight: 700; }
+.pass-total { color: var(--muted); font-weight: 700; margin-left: 1px; }
 .pass-btn { padding: 9px 12px; border-radius: 12px; background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
 .pass-btn:active { background: rgba(251, 191, 36, 0.28); }
 .pass-state { margin-top: 8px; font-size: 12px; color: #fcd34d; font-weight: 700; line-height: 1.4; }
@@ -715,7 +715,10 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
 .wizard-cue { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; color: #fde68a; text-align: center; line-height: 1.3; padding: 4px 0; word-break: keep-all; }
 .wizard-cue.warn { color: #fdba74; }
 .wizard-cue.ready { color: #6ee7b7; }
-.wizard-skip { padding: 12px; font-size: 15px; }
+.wizard-skip { padding: 12px; font-size: 15px; background: rgba(30, 41, 59, 0.85); border-color: rgba(148, 163, 184, 0.35); }
+.demo-wizard .demo-tag { display: none; }
+.demo-wizard .demo-emoji { opacity: 0.07; }
+.wchip-demo { background: rgba(30, 58, 138, 0.5); color: #bfdbfe; border-color: rgba(147, 197, 253, 0.35); }
 .rest-panel { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 20px calc(max(20px, env(safe-area-inset-bottom))); background: rgba(3, 7, 18, 0.52); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); text-align: center; }
 .rest-kicker { font-size: 15px; font-weight: 800; color: #a7f3d0; }
 .rest-time { font-size: clamp(76px, 25vw, 190px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 8px 34px rgba(0, 0, 0, 0.6); }
@@ -761,7 +764,7 @@ button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
         </div>
         <div class="week-strip" id="weekStrip"></div>
         <div class="pass-row">
-          <div class="pass-info"><span aria-hidden="true">🎫</span> 이번 달 패스권 <b id="passLeft">3</b><span class="pass-total">/3</span></div>
+          <div class="pass-info"><span aria-hidden="true">🎫</span> 이번 달 패스권 <b><span id="passLeft">3</span><span class="pass-total">/3</span></b></div>
           <button id="btnPass" class="pass-btn" type="button">오늘 패스권 쓰기</button>
         </div>
         <div id="passState" class="pass-state" hidden></div>
@@ -2914,6 +2917,7 @@ function syncWorkoutUI() {
   el.coach.hidden = inSetup || phase === 'rest';
   el.restPanel.hidden = !(live && phase === 'rest');
   el.demoPanel.hidden = !(demo && !!session && (phase === 'active' || phase === 'countdown'));
+  el.stage.classList.toggle('demo-wizard', inSetup || phase === 'rest');
 }
 
 function clearOverlay() {
@@ -3160,8 +3164,9 @@ function startWizard() {
   el.pausePanel.hidden = true;
   el.countdown.hidden = true;
   el.pauseChip.hidden = true;
-  el.wizardTitle.textContent = `${def.name}${def.key === 'pushup' && state.pushupVariant !== 'normal' ? ' · ' + g.variantName : ''} 세팅 확인`;
+  el.wizardTitle.textContent = `${def.name}${def.key === 'pushup' && state.pushupVariant !== 'normal' ? ' · ' + g.variantName : ''} 세팅 확인${demo ? ' (데모)' : ''}`;
   el.wizardChips.innerHTML =
+    (demo ? `<span class="wchip wchip-demo">DEMO · 데모 자세로 확인 중</span>` : '') +
     `<span class="wchip">📏 ${g.distance}</span>` +
     `<span class="wchip">🧍 ${g.direction}</span>` +
     `<span class="wchip">🖼 ${g.scope}</span>`;
