@@ -3283,6 +3283,7 @@ function beginCountdown() {
   syncPoseUI();
   syncWorkoutUI();
   Voice.cancel();
+  if (demo) clearOverlay();   // 데모: 세팅 화면의 합성 스켈레톤을 지우고 운동 화면으로
 
   const steps = ['3', '2', '1'];
   const words = ['셋', '둘', '하나'];
